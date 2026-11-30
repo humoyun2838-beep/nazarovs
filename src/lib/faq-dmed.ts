@@ -1,6 +1,6 @@
 export const FAQ_CATEGORY_SLUG =
   "eng-kop-beriladigan-savollarga-qisqa-javoblar";
-export const FAQ_CATEGORY_ART = "/stickers/lessons/lesson-faq.jpg?v=f1";
+export const FAQ_CATEGORY_ART = "/stickers/lessons/lesson-faq-256.webp?v=f2";
 
 function art(key: string) {
   return `/stickers/lessons/lesson-${key}.webp?v=l2`;
