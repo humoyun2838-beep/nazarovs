@@ -16,6 +16,11 @@ export type NotionListItem = {
   children?: NotionListItem[];
 };
 
+// /art/ ichidagi karta rasmlarining telefon uchun 768px nusxasi: <nom>-768.webp
+function coverSmall(src: string) {
+  return src.startsWith("/art/") && src.endsWith(".webp") ? src.replace(/\.webp$/, "-768.webp") : null;
+}
+
 function ListRow({
   item,
   depth,
@@ -37,12 +42,16 @@ function ListRow({
       >
         {item.cover ? <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.cover} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover object-[right_25%] transition-transform duration-500 group-hover:scale-[1.03]" />
+          <img
+            src={item.cover}
+            srcSet={coverSmall(item.cover) ? `${coverSmall(item.cover)} 768w, ${item.cover} 1536w` : undefined}
+            sizes={coverSmall(item.cover) ? "(max-width: 640px) 92vw, 714px" : undefined}
+            alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover object-[right_25%] transition-transform duration-500 group-hover:scale-[1.03]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/90 to-white/5" />
         </> : null}
         <TopicIcon name={item.icon} image={item.image} />
         <span className={cn("min-w-0 flex-1", item.cover && "pr-16 sm:pr-32")}>
-          {item.order ? <span className="mb-1 block text-[10px] font-bold tracking-[0.18em] text-[#45618d]"><UiText>{String(item.order).padStart(2, "0")}</UiText></span> : null}
+          {item.order ? <span className="catalog-order mb-1 block text-[10px] font-bold tracking-[0.18em] text-[#45618d]"><UiText>{String(item.order).padStart(2, "0")}</UiText></span> : null}
           <span className={cn("block font-semibold tracking-tight text-[#071428]", item.cover ? "line-clamp-3 text-[15px] sm:text-base" : "truncate text-base")}>
             <UiText>{item.title}</UiText>
           </span>

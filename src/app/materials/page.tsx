@@ -14,8 +14,9 @@ import { catalogViewer } from "@/lib/client-access";
 import { isFaqCategory, FAQ_CATEGORY_ART } from "@/lib/faq-dmed";
 import { getLocale } from "@/lib/locale-server";
 import { publicCopy } from "@/lib/public-copy";
-import { withLang } from "@/lib/locale";
+import { LOCALES, withLang } from "@/lib/locale";
 import { quizCopy } from "@/lib/quiz-copy";
+import { quizQuestionCount } from "@/lib/quiz";
 import {
   localizeCatalogDescription,
   localizeCatalogTitle,
@@ -33,7 +34,7 @@ export default async function MaterialsPage() {
     getDmedTreeSections().map((section) => [section.slug, section]),
   );
 
-  const items = [{href:withLang('/test',locale),title:quizCopy(locale).title,description:quizCopy(locale).entry,icon:'✓',image:'/art/dmed-test.svg',cover:'',order:1}, ...categories.map((category, index) => {
+  const items = [{href:withLang('/test',locale),title:quizCopy(locale).title,description:quizCopy(locale).entry,icon:'✓',image:'/art/dmed-test.svg',cover:'/art/dmed-client-color-v4.webp',order:1}, ...categories.map((category, index) => {
     const node = treeBySlug.get(category.slug);
     return {
       href: withLang(
@@ -55,6 +56,13 @@ export default async function MaterialsPage() {
     };
   })];
 
+  const stats = {
+    uz: { sections: "bo‘lim", test: "savollik test", languages: "tilda", offline: "Internetsiz ham ishlaydi" },
+    ru: { sections: "разделов", test: "вопросов в тесте", languages: "языка", offline: "Работает без интернета" },
+    en: { sections: "sections", test: "question tests", languages: "languages", offline: "Works offline" },
+    kaa: { sections: "bólim", test: "sorawlı test", languages: "tilde", offline: "Internetsiz de isleydi" },
+  }[locale] ?? { sections: "bo‘lim", test: "savollik test", languages: "tilda", offline: "Internetsiz ham ishlaydi" };
+
   return (
     <>
       <SiteHeader username={session?.username} role={session?.role} locale={locale} />
@@ -69,6 +77,12 @@ export default async function MaterialsPage() {
             <p className="relative z-10 mt-3 max-w-xl text-base font-medium leading-relaxed text-[#12315f] sm:text-lg">
               <UiText>{t.materialsLead}</UiText>
             </p>
+            <ul className="hero-stats">
+              <li><i aria-hidden /><b>{items.length}</b> <UiText>{stats.sections}</UiText></li>
+              <li><i aria-hidden /><b>{quizQuestionCount}</b> <UiText>{stats.test}</UiText></li>
+              <li><i aria-hidden /><b>{LOCALES.length}</b> <UiText>{stats.languages}</UiText></li>
+              <li><i aria-hidden /><UiText>{stats.offline}</UiText></li>
+            </ul>
           </header>
 
           <ContinueLearning locale={locale} />

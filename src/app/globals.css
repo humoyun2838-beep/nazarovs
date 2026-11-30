@@ -699,3 +699,86 @@ body:has(.page-backdrop-admin) main > section {
 [data-operator-desk="chat"] > aside {
   background: linear-gradient(155deg, rgba(255,255,255,.98), rgba(236,253,250,.96));
 }
+
+/* Akademiya katalogi: statistika belgilari, raqam belgisi, kartalar harakati. */
+.catalog-hero h1 {
+  background-size: 200% auto;
+  animation: hero-shine 9s ease-in-out infinite;
+}
+@keyframes hero-shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.hero-stats {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #cfe0f7;
+  background: rgba(255, 255, 255, 0.82);
+  color: #10305e;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -14px rgba(8, 32, 72, 0.45);
+  backdrop-filter: blur(6px);
+}
+.hero-stats li b {
+  color: #0a5ad4;
+  font-variant-numeric: tabular-nums;
+}
+.hero-stats li i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3cc5ff, #0a5ad4);
+  box-shadow: 0 0 0 3px rgba(60, 197, 255, 0.18);
+}
+.catalog-list.space-y-3 .catalog-order {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0a5ad4, #3cc5ff);
+  color: #fff;
+  letter-spacing: 0.14em;
+}
+.catalog-list.space-y-3 > li {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .catalog-list.space-y-3 > li:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.92) inset,
+      0 0 0 1px rgba(60, 197, 255, 0.45),
+      0 30px 60px -30px rgba(10, 90, 212, 0.55);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .catalog-list.space-y-3 > li {
+      animation: card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+/* translate/scale alohida: hover'dagi transform bilan to'qnashmaydi. */
+@keyframes card-reveal {
+  from { opacity: 0; translate: 0 22px; scale: 0.985; }
+  to { opacity: 1; translate: none; scale: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-hero h1 { animation: none; }
+}
